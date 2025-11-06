@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ডিজিটাল লাইব্রেরি</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #0056b3; /* প্রধান নীলাভ রঙ */
+            --light-primary: #f1f7ff; /* হালকা নীলাভ ব্যাকগ্রাউন্ড */
+            --text-dark: #2c3e50;    /* গাঢ় টেক্সট রঙ */
+            --text-light: #6c757d;   /* হালকা টেক্সট রঙ */
+            --bg-color: #f8f9fa;     /* পেজের ব্যাকগ্রাউন্ড */
+            --card-bg: #ffffff;      /* কার্ডের ব্যাকগ্রাউন্ড */
+            --border-color: #e9ecef; /* বর্ডারের রঙ */
+        }
+
+        body {
+            font-family: 'Noto Sans Bengali', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.7;
+        }
+
+        /* --- প্রধান কন্টেইনার --- */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* --- সাইটের শিরোনাম --- */
+        .site-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .site-header h1 {
+            color: var(--text-dark);
+            font-size: 2.5em;
+            font-weight: 700;
+            margin: 0 0 10px 0;
+        }
+        
+        .site-header h1 span {
+            margin-right: 10px;
+            font-size: 1.1em;
+        }
+
+        .site-header p {
+            font-size: 1.2em;
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        /* --- PDF তালিকার কার্ড --- */
+        .list-container {
+            background-color: var(--card-bg);
+            border-radius: 12px; /* আরও গোলাকার কোণ */
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06); /* নরম, গভীর শ্যাডো */
+            overflow: hidden; /* ভেতরের আইটেমগুলোকে ধরে রাখার জন্য */
+        }
+
+        .pdf-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .pdf-list li {
+            margin: 0;
+            /* প্রতিটি আইটেমকে একটি লাইন দিয়ে আলাদা করা */
+            border-bottom: 1px solid var(--border-color); 
+        }
+
+        /* শেষ আইটেমের নিচের বর্ডার থাকবে না */
+        .pdf-list li:last-child {
+            border-bottom: none;
+        }
+
+        .pdf-list a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between; /* দুই প্রান্তে সারিবদ্ধ */
+            padding: 20px 25px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 1.1em;
+            font-weight: 500;
+            transition: background-color 0.2s ease-out, color 0.2s ease-out;
+        }
+        
+        /* আইকন */
+        .pdf-list a::before {
+            content: '📖'; /* বইয়ের আইকন */
+            font-size: 1.5em;
+            margin-right: 15px;
+            color: var(--primary-color);
+        }
+        
+        /* টাইটেল টেক্সট */
+        .pdf-list a .title-text {
+            flex-grow: 1; /* টেক্সটকে মাঝের সবটুকু জায়গা দেওয়া */
+        }
+
+        /* ডানদিকের তীর চিহ্ন */
+        .pdf-list a::after {
+            content: '❯'; /* সুন্দর তীর চিহ্ন */
+            font-size: 1.5em;
+            color: #adb5bd; /* হালকা ধূসর রঙ */
+            margin-left: 15px;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        /* --- হোভার ইফেক্ট --- */
+        .pdf-list a:hover {
+            background-color: var(--light-primary);
+            color: var(--primary-color);
+        }
+
+        .pdf-list a:hover::after {
+            color: var(--primary-color);
+            transform: translateX(5px); /* তীরটি ডানে সরবে */
+        }
+
+        /* --- ফুটার --- */
+        .site-footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.9em;
+            color: var(--text-light);
+        }
+
+        /* --- মোবাইল রেসপন্সিভ ডিজাইন --- */
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            .container {
+                padding: 0;
+            }
+            .site-header h1 {
+                font-size: 2em;
+            }
+            .site-header p {
+                font-size: 1em;
+            }
+            .pdf-list a {
+                padding: 18px 20px;
+            }
+            .pdf-list a .title-text {
+                font-size: 1em; /* মোবাইলে ফন্ট সামান্য ছোট */
+            }
+            .pdf-list a::before {
+                font-size: 1.3em;
+                margin-right: 12px;
+            }
+            .pdf-list a::after {
+                font-size: 1.3em;
+                margin-left: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <header class="site-header">
+            <h1><span>📚</span>ডিজিটাল লাইব্রেরি</h1>
+            <p>Utkarsh Coacing</p>
+        </header>
+
+        <main class="list-container">
+            <ul class="pdf-list">
+                <li>
+                    <a href="https://tinyurl.com/ymr68ejd">
+                        <span class="title-text">পরিবেশ সংক্রান্ত কব়েকটি গুরুত্বপূর্ণ দিন</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://tinyurl.com/vxwcmsrm">
+                        <span class="title-text">Date- April & May</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://tinyurl.com/ye26nhnh">
+                        <span class="title-text">বিবিন্ন দেশের সরকারী নথির নাম</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://tinyurl.com/2pwa8kpd">
+                        <span class="title-text">ভারতের পরিবেশ রক্ষা সংক্রান্ত বিভিন্ন আইন</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://tinyurl.com/y8y9zbv4">
+                        <span class="title-text">বিভিন্ন স্থানের প্রচলিত উপনাম</span>
+                    </a>
+                </li>
+            </ul>
+            </main>
+        
+        <footer class="site-footer">
+            <p>© 2025 | Avijit Sir's Digital Library</p>
+        </footer>
+
+    </div>
+
+    </body>
+</html>
